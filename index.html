@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نادي الفروسية للقوات المسلحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center;">
+                    <img src="assets/logo.jpg" alt="نادي الفروسية" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#programs">الخدمات</a></li>
+                <li><a href="news.html">الأخبار</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#contact" class="btn-primary">تواصل معنا</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero fade-in">
+            <div class="hero-content">
+                <h1>نادي الفروسية للقوات المسلحة</h1>
+                <p>صرح رياضي عريق يجمع بين الانضباط العسكري وروح الفرسان. نرحب بكم في مقرنا بمدينة نصر لتجربة فروسية
+                    استثنائية.</p>
+                <a href="#programs" class="btn-hero">تعرف على أسعارنا</a>
+            </div>
+        </section>
+
+        <section id="about" class="about fade-in">
+            <div class="about-image">
+                <img src="assets/about_horse.png" alt="حصان عربي أصيل">
+            </div>
+            <div class="about-text">
+                <h2>عن النادي</h2>
+                <p>يقع نادي الفروسية للقوات المسلحة في موقع متميز بطريق النصر، مدينة نصر، بجوار النادي الأهلي. يعتبر
+                    النادي منارة لرياضة الفروسية في مصر، حيث يجمع بين العراقة والحداثة.</p>
+                <p>نقدم بيئة مثالية للعائلات والفرسان، مع توفر ساحات تدريب بمواصفات عالمية، وإسطبلات مجهزة بأحدث
+                    التقنيات لضمان رعاية فائقة للخيول.</p>
+                <a href="#contact" class="btn-primary">تواصل معنا</a>
+            </div>
+        </section>
+
+        <section id="programs" class="programs fade-in">
+            <h2>الخدمات والأسعار</h2>
+            <div class="program-cards">
+                <div class="card">
+                    <div class="card-icon">🎫</div>
+                    <h3>رسوم الدخول</h3>
+                    <p>استمتع بقضاء يوم ممتع في رحاب النادي.</p>
+                    <p style="font-weight: bold; color: var(--primary-color);">25 جنيه للفرد</p>
+                </div>
+                <div class="card" id="riding-education-card" style="cursor: pointer;">
+                    <div class="card-icon">🏇</div>
+                    <h3>تعليم الفروسية</h3>
+                    <p>حصص تدريبية للمبتدئين والمحترفين.</p>
+                    <p style="font-weight: bold; color: var(--primary-color);">175 جنيه للحصة (40 دقيقة)</p>
+                    <p id="toggle-text" style="font-size: 0.9rem; color: var(--accent-color); margin-top: 0.5rem;">(اضغط
+                        للتفاصيل)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🕒</div>
+                    <h3>مواعيد العمل</h3>
+                    <p>نستقبلكم يومياً طوال أيام الأسبوع.</p>
+                    <p style="font-weight: bold; color: var(--primary-color);">9:00 صباحاً - 11:00 مساءً</p>
+                </div>
+            </div>
+
+            <div class="schedules-wrapper">
+                <!-- Content loaded dynamically by cms.js -->
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery fade-in">
+            <h2>معرض الصور</h2>
+            <div class="gallery-grid">
+                <!-- Gallery items loaded dynamically by cms.js -->
+            </div>
+        </section>
+
+        <section id="contact" class="contact fade-in">
+            <h2>تواصل معنا</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p>📍 مدينة نصر، طريق النصر، بجوار النادي الأهلي</p>
+                <p>📞 01000157484</p>
+            </div>
+            <form id="contact-form">
+                <input type="text" id="contact-name" placeholder="الاسم" required>
+                <input type="email" id="contact-email" placeholder="البريد الإلكتروني" required>
+                <textarea id="contact-message" placeholder="رسالتك" required></textarea>
+                <button type="submit">إرسال</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links" style="margin-bottom: 1rem;">
+            <a href="https://www.facebook.com/elforosiaclub?locale=ar_AR" target="_blank" class="social-icon">Facebook
+                📘</a>
+            <a href="https://www.instagram.com/armedforcesequestrianclub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                target="_blank" class="social-icon">Instagram 📷</a>
+            <a href="https://wa.me/201000157484" target="_blank" class="social-icon">WhatsApp 💬</a>
+        </div>
+        <p>&copy; 2026 نادي الفروسية للقوات المسلحة. جميع الحقوق محفوظة. | <a href="admin.html"
+                style="color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.8rem;">Mod Login</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cms.js"></script>
+</body>
+
+</html>

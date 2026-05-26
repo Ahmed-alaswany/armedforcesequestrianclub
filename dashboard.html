@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نادي الفروسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Dashboard Specific Styles */
+        body {
+            background-color: #f4f7f6;
+            display: block;
+            height: auto;
+        }
+
+        .dashboard-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            text-align: right;
+            border: none;
+            background: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar button.active {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .main-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-add {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .list-item {
+            border: 1px solid #eee;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-actions button {
+            padding: 0.3rem 0.8rem;
+            margin-left: 0.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #4CAF50;
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        /* Modal Styles are now in style.css */
+    </style>
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="assets/logo.jpg" style="width: 40px; height: 40px; border-radius: 50%;" alt="">
+            <h3>لوحة التحكم</h3>
+        </div>
+        <div>
+            <a href="index.html" class="logout-btn"
+                style="background-color: var(--accent-color); border-color: var(--accent-color); color: var(--primary-color); font-weight: bold; margin-left: 10px;">زيارة
+                الموقع 🌐</a>
+            <a href="#" id="logout-btn" class="logout-btn">تسجيل الخروج</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <button class="nav-btn active" onclick="showSection('schools')">🏫 إدارة المدارس</button>
+            <button class="nav-btn" onclick="showSection('news')">📰 إدارة الأخبار</button>
+            <button class="nav-btn" onclick="showSection('gallery')">🖼️ معرض الصور</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ الإعدادات</button>
+        </aside>
+
+        <main class="main-content">
+            <!-- Schools Section -->
+            <div id="schools-section">
+                <div class="section-title">
+                    <h2>إدارة المدارس والبرامج</h2>
+                    <button class="btn-add" onclick="openModal('school-modal')">+ إضافة مدرسة</button>
+                </div>
+                <div id="schools-list" class="item-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- News Section -->
+            <div id="news-section" style="display: none;">
+                <div class="section-title">
+                    <h2>إدارة الأخبار والفعاليات</h2>
+                    <button class="btn-add" onclick="openModal('news-modal')">+ إضافة خبر</button>
+                </div>
+                <div id="news-list" class="item-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div id="gallery-section" style="display: none;">
+                <div class="section-title">
+                    <h2>إدارة معرض الصور</h2>
+                    <button class="btn-add" onclick="openModal('gallery-modal')">+ إضافة صورة</button>
+                </div>
+                <div id="gallery-list" class="item-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" style="display: none;">
+                <div class="section-title">
+                    <h2>إعدادات الحساب</h2>
+                </div>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="new-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني الجديد</label>
+                        <input type="email" id="new-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة (اتركها فارغة إذا لا تريد التغيير)</label>
+                        <input type="password" id="new-password">
+                    </div>
+                    <button type="submit" class="btn-save">حفظ التغييرات</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- School Modal -->
+    <div id="school-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="school-modal-title">إضافة مدرسة جديدة</h3>
+            <form id="school-form">
+                <input type="hidden" id="school-id">
+                <div class="form-group">
+                    <label>عنوان المدرسة</label>
+                    <input type="text" id="school-title" required>
+                </div>
+                <div class="form-group">
+                    <label>وصف مختصر / Badge (مثل: 8 حصص/شهر)</label>
+                    <input type="text" id="school-badge">
+                </div>
+                <div class="form-group">
+                    <label>العنوان الفرعي (Subtitle)</label>
+                    <input type="text" id="school-subtitle">
+                </div>
+                <div class="form-group">
+                    <label>صورة المدرسة</label>
+                    <input type="file" id="school-image" accept="image/*">
+                    <small style="color: #666;">اختر صورة (اختياري - يمكن ترك الصورة الحالية)</small>
+                </div>
+                <!-- Simple Text Area for Schedules for now -->
+                <div class="form-group">
+                    <label>المواعيد (كل موعد في سطر: "السبت 5:00 م")</label>
+                    <textarea id="school-schedule" rows="5"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('school-modal')">إلغاء</button>
+                    <button type="submit" class="btn-save">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- News Modal -->
+    <div id="news-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="news-modal-title">إضافة خبر جديد</h3>
+            <form id="news-form">
+                <input type="hidden" id="news-id">
+                <div class="form-group">
+                    <label>عنوان الخبر</label>
+                    <input type="text" id="news-title" required>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="news-date" required>
+                </div>
+                <div class="form-group">
+                    <label>محتوى الخبر</label>
+                    <textarea id="news-content" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>صورة الخبر</label>
+                    <input type="file" id="news-image" accept="image/*">
+                    <small style="color: #666;">اختر صورة (اختياري)</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('news-modal')">إلغاء</button>
+                    <button type="submit" class="btn-save">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="gallery-modal-title">إضافة صورة جديدة</h3>
+            <form id="gallery-form">
+                <input type="hidden" id="gallery-id">
+                <div class="form-group">
+                    <label>عنوان الصورة (يظهر عند التمرير)</label>
+                    <input type="text" id="gallery-title" required>
+                </div>
+                <div class="form-group">
+                    <label>صورة المعرض</label>
+                    <input type="file" id="gallery-image" accept="image/*" required>
+                    <small style="color: #666;">اختر صورة (مطلوب)</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('gallery-modal')">إلغاء</button>
+                    <button type="submit" class="btn-save">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="cms.js"></script>
+    <script>
+        // Check Auth immediately
+        if (!checkAuth()) {
+            window.location.href = 'admin.html';
+        }
+
+        // Initialize UI
+        renderSchoolsAdmin();
+        renderNewsAdmin();
+        renderGalleryAdmin();
+
+        // Section Toggling
+        function showSection(sectionId) {
+            document.querySelectorAll('.main-content > div').forEach(div => div.style.display = 'none');
+            document.getElementById(sectionId + '-section').style.display = 'block';
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Form Handlers
+        document.getElementById('school-form').addEventListener('submit', handleSchoolSubmit);
+        document.getElementById('news-form').addEventListener('submit', handleNewsSubmit);
+        document.getElementById('gallery-form').addEventListener('submit', handleGallerySubmit);
+        document.getElementById('settings-form').addEventListener('submit', handleSettingsSubmit);
+        document.getElementById('logout-btn').addEventListener('click', logout);
+    </script>
+</body>
+
+</html>

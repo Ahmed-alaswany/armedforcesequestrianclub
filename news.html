@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أحدث أخبار وفعاليات نادي الفروسية للقوات المسلحة وبطولات الفروسية في مصر">
+    <title>أخبار النادي - نادي الفروسية للقوات المسلحة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="display: flex; align-items: center;">
+                <img src="assets/logo.jpg" alt="نادي الفروسية" class="logo-img">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="index.html#about">من نحن</a></li>
+            <li><a href="index.html#programs">الخدمات</a></li>
+            <li><a href="news.html" class="active">الأخبار</a></li>
+            <li><a href="index.html#gallery">المعرض</a></li>
+            <li><a href="index.html#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 60vh; min-height: 400px;">
+        <div class="hero-content fade-in">
+            <h1>أخبار وفعاليات النادي</h1>
+            <p>تابع أحدث البطولات وإنجازات فرساننا</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="news-section">
+            <div class="news-grid">
+                <!-- News loaded dynamically by cms.js -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links" style="margin-bottom: 1rem;">
+            <a href="https://www.facebook.com/elforosiaclub?locale=ar_AR" target="_blank" class="social-icon">Facebook
+                📘</a>
+            <a href="https://www.instagram.com/armedforcesequestrianclub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                target="_blank" class="social-icon">Instagram 📷</a>
+            <a href="https://wa.me/201000157484" target="_blank" class="social-icon">WhatsApp 💬</a>
+        </div>
+        <p>&copy; 2026 نادي الفروسية للقوات المسلحة. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cms.js"></script>
+</body>
+
+</html>
